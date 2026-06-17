@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel de Control | Sistema de Pedidos{% endblock %}
+
+{% block contenido %}
+<header class="text-white py-5 shadow-sm" style="background: linear-gradient(135deg, #212529 0%, #0d6efd 100%);">
+    <div class="container py-3">
+        <div class="row align-items-center">
+            <div class="col-md-8 text-center text-md-start">
+                <h1 class="display-5 fw-bold mb-2">Gestión de Ventas y Pedidos</h1>
+                <p class="lead mb-0 text-white-50">Control de inventario, clientes y despachos en tiempo real.</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container my-5">
+    <div class="row g-4 mb-5 justify-content-center">
+        <div class="col-12 col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-3 bg-white">
+                <div class="card-body">
+                    <div class="fs-1 text-primary mb-2">👥</div>
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-1">Clientes</h3>
+                    <p class="h4 fw-bold mb-3">Registrados</p>
+                    <a href="{% url 'cliente_lista' %}" class="btn btn-sm btn-outline-primary w-100 rounded-pill">lista de clientes</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-3 bg-white">
+                <div class="card-body">
+                    <div class="fs-1 text-success mb-2">📦</div>
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-1">Productos</h3>
+                    <p class="h4 fw-bold mb-3">Inventario</p>
+                    <a href="{% url 'lista_productos' %}" class="btn btn-sm btn-outline-success w-100 rounded-pill">lista de productos</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-3 bg-white">
+                <div class="card-body">
+                    <div class="fs-1 text-warning mb-2">📋</div>
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-1">Pedidos</h3>
+                    <p class="h4 fw-bold mb-3">Órdenes</p>
+                    <a href="{% url 'lista_pedidos' %}" class="btn btn-sm btn-outline-warning w-100 rounded-pill">lista de pedidos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mantengo el script por si tu formulario 'orderForm' se renderiza desde el base.html o algún modal,
+    // pero si tampoco manejas ese formulario en esta vista, puedes borrar este bloque <script> por completo.
+    const orderForm = document.getElementById('orderForm');
+    if (orderForm) {
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const cliente = document.getElementById('id_cliente').options[document.getElementById('id_cliente').selectedIndex].text;
+            const producto = document.getElementById('id_producto').options[document.getElementById('id_producto').selectedIndex].text;
+            const cantidad = document.getElementById('id_cantidad').value;
+
+            alert(`¡Estructura de Pedido Lista!\n\nSe generará una instancia en la App "pedido" asociada a: ${cliente}.\nAl mismo tiempo, se añadirá la cantidad de ${cantidad} unidades de "${producto}" a la App "detallepedido".`);
+            
+            this.reset();
+        });
+    }
+</script>
+{% endblock %}

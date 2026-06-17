@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Órden</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                
+                <!-- Tarjeta del Formulario -->
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <!-- Encabezado con texto blanco -->
+                    <div class="card-header bg-primary text-center p-4 border-0">
+                        <div class="fs-1 mb-1">📝</div>
+                        <h2 class="h4 fw-bold text-white mb-1">Nueva Órden de Pedido</h2>
+                        <p class="small text-white-50 mb-0">Ingresa los datos para dar de alta el artículo en el catálogo</p>
+                    </div>
+
+                    <div class="card-body p-4 bg-white">
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            <!-- Selector de Cliente (Llave foránea) -->
+                            <div class="mb-3">
+                                <label for="cliente" class="form-label small fw-bold text-muted text-uppercase">Asignar Cliente</label>
+                                <select class="form-select rounded-3" id="cliente" name="cliente_id" required>
+                                    <option value="" disabled selected>-- Selecciona un cliente disponible --</option>
+                                    {% for cliente in clientes %}
+                                        <option value="{{ cliente.id }}">{{ cliente.nombre }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Selector de Estado Inicial -->
+                            <div class="mb-3">
+                                <label for="estado" class="form-label small fw-bold text-muted text-uppercase">Estado de la Órden</label>
+                                <select class="form-select rounded-3" id="estado" name="estado">
+                                    <option value="PENDIENTE" selected>Pendiente (Por defecto)</option>
+                                    <option value="EN_PROCESO">En Proceso</option>
+                                    <option value="ENTREGADO">Entregado</option>
+                                    <option value="CANCELADO">Cancelado</option>
+                                </select>
+                            </div>
+
+                            <!-- Input de Total -->
+                            <div class="mb-4">
+                                <label for="total" class="form-label small fw-bold text-muted text-uppercase">Importe Total Inicial ($)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">$</span>
+                                    <input type="number" step="0.01" min="0.00" class="form-control rounded-end-3" id="total" name="total" value="0.00" required>
+                                </div>
+                            </div>
+
+                            <!-- Botones de Acción -->
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill fw-semibold py-2 shadow-sm mb-2">
+                                Guardar Órden de Pedido
+                            </button>
+                            <a href="/pedidos/lista/" class="btn btn-outline-secondary w-100 rounded-pill fw-semibold py-2">
+                                Cancelar
+                            </a>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar Nuevo Cliente | Sistema{% endblock %}
+
+{% block contenido %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            
+            <div class="mb-4">
+                <a href="/" class="btn btn-sm btn-link text-secondary text-decoration-none p-0 d-inline-flex align-items-center gap-1 hover-opacity">
+                    <i class="bi bi-arrow-left-short fs-5"></i> Volver al Inicio
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header border-0 bg-dark bg-gradient text-white text-center py-4">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle p-3 mb-2">
+                        <i class="bi bi-person-plus fs-3"></i>
+                    </div>
+                    <h2 class="h4 fw-bold mb-1">Registro de Cliente</h2>
+                    <p class="small text-blank mb-0">Completa los campos para dar de alta en el sistema</p>
+                </div>
+                
+                <div class="card-body p-4 bg-white">
+                    <form method="POST" id="clienteForm">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="id_nombre" class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Nombre Completo</label>
+                            <div class="input-group input-group-lg border rounded-3 overflow-hidden shadow-sm transition-focus">
+                                <span class="input-group-text bg-transparent border-0 text-muted border-end-0 pe-2">
+                                    <i class="bi bi-person text-primary"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    name="nombre" 
+                                    id="id_nombre" 
+                                    class="form-control border-0 ps-2 fs-6" 
+                                    placeholder="Ej. Carlos Mendoza" 
+                                    maxlength="100" 
+                                    required
+                                >
+                            </div>
+                            <div class="form-text d-flex justify-content-between xsmall mt-1 px-1">
+                                <span class="text-muted">Campo obligatorio</span>
+                                <span class="text-muted-light">Máx. 100 caracteres</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_telefono" class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Número de Teléfono</label>
+                            <div class="input-group input-group-lg border rounded-3 overflow-hidden shadow-sm transition-focus">
+                                <span class="input-group-text bg-transparent border-0 text-muted border-end-0 pe-2">
+                                    <i class="bi bi-telephone text-primary"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    name="telefono" 
+                                    id="id_telefono" 
+                                    class="form-control border-0 ps-2 fs-6" 
+                                    placeholder="Ej. +57 300 123 4567" 
+                                    maxlength="20" 
+                                    required
+                                >
+                            </div>
+                            <div class="form-text d-flex justify-content-between xsmall mt-1 px-1">
+                                <span class="text-muted">Campo obligatorio</span>
+                                <span class="text-muted-light">Máx. 20 caracteres</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_direccion" class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Dirección de Envío / Residencia</label>
+                            <div class="input-group input-group-lg border rounded-3 overflow-hidden shadow-sm transition-focus">
+                                <span class="input-group-text bg-transparent border-0 text-muted border-end-0 pe-2">
+                                    <i class="bi bi-geo-alt text-primary"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    name="direccion" 
+                                    id="id_direccion" 
+                                    class="form-control border-0 ps-2 fs-6" 
+                                    placeholder="Ej. Calle 10 #15-20, Barrio Centro" 
+                                    maxlength="200" 
+                                    required
+                                >
+                            </div>
+                            <div class="form-text d-flex justify-content-between xsmall mt-1 px-1">
+                                <span class="text-muted">Campo obligatorio</span>
+                                <span class="text-muted-light">Máx. 200 caracteres</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 pt-2">
+                            <div class="col-sm-7 order-sm-2">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 fs-6 fw-bold py-2.5 rounded-3 shadow border-0 bg-gradient">
+                                    <i class="bi bi-cloud-arrow-up-fill me-2"></i>Guardar Cliente
+                                </button>
+                            </div>
+                            <div class="col-sm-5 order-sm-1">
+                                <button type="reset" class="btn btn-link btn-lg w-100 fs-6 text-secondary text-decoration-none py-2.5 rounded-3">
+                                    Limpiar
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .tracking-wider { letter-spacing: 0.05em; }
+    .xsmall { font-size: 0.75rem; }
+    .text-muted-light { color: #a0aec0; }
+    .hover-opacity:hover { opacity: 0.75; transition: opacity 0.2s; }
+    
+    /* Efecto premium enfocar el grupo del input */
+    .transition-focus:focus-within {
+        border-color: #0d6efd !important;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15) !important;
+        transition: all 0.2s ease-in-out;
+    }
+</style>
+
+<script>
+    // Alerta de confirmación visual rápida previa a que Django procese el POST
+    document.getElementById('clienteForm').addEventListener('submit', function() {
+        const nombre = document.getElementById('id_nombre').value;
+        console.log(`Enviando registro de: ${nombre}`);
+    });
+</script>
+{% endblock %}
