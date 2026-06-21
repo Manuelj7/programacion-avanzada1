@@ -8,7 +8,7 @@
         <div class="col-md-8 col-lg-6">
             
             <div class="mb-4">
-                <a href="/" class="btn btn-sm btn-link text-secondary text-decoration-none p-0 d-inline-flex align-items-center gap-1 hover-opacity">
+                <a href="{% url 'lista_productos' %}" class="btn btn-sm btn-link text-secondary text-decoration-none p-0 d-inline-flex align-items-center gap-1 hover-opacity">
                     <i class="bi bi-arrow-left-short fs-5"></i> Volver al Inicio
                 </a>
             </div>
@@ -39,7 +39,7 @@
                                     class="form-control border-0 ps-2 fs-6" 
                                     placeholder="Ej. Detergente Líquido 1L" 
                                     maxlength="100" 
-                                    required
+                                    value="{% if producto %}{{ producto.nombre }}{% endif %}" required
                                 >
                             </div>
                             <div class="form-text d-flex justify-content-between xsmall mt-1 px-1">
@@ -62,7 +62,7 @@
                                     placeholder="0.00" 
                                     step="0.01"
                                     min="0"
-                                    required
+                                    value="{% if producto %}{{ producto.precio }}{% endif %}" required
                                 >
                             </div>
                             <div class="form-text xsmall mt-1 px-1 text-muted">

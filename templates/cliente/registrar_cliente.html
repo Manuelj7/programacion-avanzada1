@@ -8,7 +8,7 @@
         <div class="col-md-8 col-lg-6">
             
             <div class="mb-4">
-                <a href="/" class="btn btn-sm btn-link text-secondary text-decoration-none p-0 d-inline-flex align-items-center gap-1 hover-opacity">
+                <a href="{% url 'cliente_lista' %}" class="btn btn-sm btn-link text-secondary text-decoration-none p-0 d-inline-flex align-items-center gap-1 hover-opacity">
                     <i class="bi bi-arrow-left-short fs-5"></i> Volver al Inicio
                 </a>
             </div>
@@ -39,7 +39,7 @@
                                     class="form-control border-0 ps-2 fs-6" 
                                     placeholder="Ej. Carlos Mendoza" 
                                     maxlength="100" 
-                                    required
+                                    value="{% if cliente %}{{ cliente.nombre }}{% endif %}" required
                                 >
                             </div>
                             <div class="form-text d-flex justify-content-between xsmall mt-1 px-1">
@@ -61,7 +61,7 @@
                                     class="form-control border-0 ps-2 fs-6" 
                                     placeholder="Ej. +57 300 123 4567" 
                                     maxlength="20" 
-                                    required
+                                    value="{% if cliente %}{{ cliente.telefono }}{% endif %}" required
                                 >
                             </div>
                             <div class="form-text d-flex justify-content-between xsmall mt-1 px-1">
@@ -83,7 +83,7 @@
                                     class="form-control border-0 ps-2 fs-6" 
                                     placeholder="Ej. Calle 10 #15-20, Barrio Centro" 
                                     maxlength="200" 
-                                    required
+                                    value="{% if cliente %}{{ cliente.direccion }}{% endif %}" required
                                 >
                             </div>
                             <div class="form-text d-flex justify-content-between xsmall mt-1 px-1">

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Ventas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="h3 fw-bold text-dark m-0">📊 Reportes Estadísticos de Ventas</h1>
+                <p class="text-muted small mb-0">Monitoreo de ingresos y volumen de órdenes</p>
+            </div>
+        </div>
+         <div class="mb-4">
+            <a href="{% url 'lista_pedidos' %}" class="btn btn-sm btn-link text-secondary text-decoration-none p-0 d-inline-flex align-items-center gap-1">
+                Volver al Inicio
+            </a>
+        </div>
+
+        <ul class="nav nav-tabs mb-4 border-bottom-0" id="reporteTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold text-uppercase fs-7 rounded-3 me-2 px-4 py-2.5 shadow-sm" id="mes-tab" data-bs-toggle="tab" data-bs-target="#mes-pane" type="button" role="tab" aria-controls="mes-pane" aria-selected="true">
+                    📅 Reporte Mensual
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold text-uppercase fs-7 rounded-3 px-4 py-2.5 shadow-sm" id="semana-tab" data-bs-toggle="tab" data-bs-target="#semana-pane" type="button" role="tab" aria-controls="semana-pane" aria-selected="false">
+                    🗓️ Reporte Semanal
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="reporteTabContent">
+            
+            <div class="tab-pane fade show active" id="mes-pane" role="tabpanel" aria-labelledby="mes-tab" tabindex="0">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-dark text-uppercase fs-7">
+                                <tr>
+                                    <th class="ps-4">Mes / Período</th>
+                                    <th class="text-center">Órdenes Totales</th>
+                                    <th class="text-end pe-4">Ingresos Totales</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if reporte_mensual %}
+                                    {% for item in reporte_mensual %}
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-dark text-capitalize">
+                                            {{ item.mes|date:"F Y" }}
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-primary rounded-pill px-3 py-2">{{ item.total_pedidos }} pedidos</span>
+                                        </td>
+                                        <td class="text-end pe-4 fw-bold text-success fs-5">
+                                            ${{ item.total_ventas }}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="3" class="text-center py-5 text-muted">No hay datos mensuales registrados.</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="semana-pane" role="tabpanel" aria-labelledby="semana-tab" tabindex="0">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-dark text-uppercase fs-7">
+                                <tr>
+                                    <th class="ps-4">Semana del Año (Inicio)</th>
+                                    <th class="text-center">Órdenes Totales</th>
+                                    <th class="text-end pe-4">Ingresos Totales</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if reporte_semanal %}
+                                    {% for item in reporte_semanal %}
+                                    <tr>
+                                        <td class="ps-4 fw-semibold text-dark">
+                                            Semana del {{ item.semana|date:"d \d\e F, Y" }}
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-info text-dark rounded-pill px-3 py-2">{{ item.total_pedidos }} pedidos</span>
+                                        </td>
+                                        <td class="text-end pe-4 fw-bold text-success fs-5">
+                                            ${{ item.total_ventas }}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="3" class="text-center py-5 text-muted">No hay datos semanales registrados.</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

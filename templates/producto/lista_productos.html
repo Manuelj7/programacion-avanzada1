@@ -55,12 +55,12 @@
                                 </span>
                             </td>
                             <td class="pe-4 text-end">
-                                <a href="#" class="btn btn-sm btn-outline-warning me-1" title="Editar"><i class="bi bi-pencil-square"></i></a>
+                                <a href="{% url "editar_producto" producto.id %}" class="btn btn-sm btn-outline-warning me-1" title="Editar"><i class="bi bi-pencil-square"></i></a>
                                 <a href="{% url "eliminar_producto" producto.id %}" class="btn btn-sm btn-outline-danger" title="Eliminar"><i class="bi bi-trash3-fill"></i></a>
                             </td>
                         </tr>
                         {% empty %}
-                        <tr>
+                        <tr>s
                             <td colspan="4" class="text-center py-5 text-muted">
                                 <i class="bi bi-box-seam display-4 d-block mb-3 text-secondary"></i>
                                 No hay productos dados de alta en el sistema todavía.
